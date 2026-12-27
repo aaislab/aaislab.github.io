@@ -43,7 +43,7 @@
       .topbar a,.footer-inner a,.more,.papers a,.email{text-decoration:none}
       .logo{color:var(--navy);display:flex;align-items:center;font:700 36px/1 var(--sans);letter-spacing:-.025em}
       .topbar nav{display:flex;gap:38px;align-items:center}
-      .topbar nav a{font-size:16px;color:var(--navy);font-weight:600;padding:12px 0 10px;border-bottom:2px solid transparent}
+      .topbar nav a{font-size:18px;color:var(--navy);font-weight:600;padding:12px 0 10px;border-bottom:2px solid transparent}
       .topbar nav a:hover,.topbar nav a[aria-current]{color:var(--blue);border-color:#1366c5}
       .hero{background:linear-gradient(112deg,#03224f 0%,#003876 43%,#085baa 78%,#116bc0 100%);color:white}
       .hero{padding:60px 0 65px}
@@ -109,7 +109,7 @@
         body{font-size:16px}
         .wrap{width:89%}
         .logo{font-size:32px}
-        .topbar nav a{font-size:15px}
+        .topbar nav a{font-size:17px}
         .hero{padding:34px 0 40px}
         .hero h1{font-size:clamp(36px,11.6vw,55px)}
         .hierarchy{font-size:clamp(10px,3vw,12px)}
@@ -155,6 +155,12 @@
   </style>
   <link rel="stylesheet" href="style.css">
   <style>
+    #lab-title .lab-initial{
+      text-decoration-line:underline;
+      text-decoration-thickness:.065em;
+      text-underline-offset:.105em;
+      text-decoration-skip-ink:none;
+    }
     /* These decorative markers align with the first line of a wrapped heading. */
     #join{text-wrap:balance}
     :is(#vision,#areas),#rv-title{position:relative;text-wrap:balance}
@@ -392,7 +398,7 @@
         <li>School of Computing</li>
         <li>Department of AI Systems</li>
       </ol>
-      <h1 id="lab-title">Autonomic AI <span>Systems Lab</span></h1>
+      <h1 id="lab-title"><span class="lab-initial">A</span>utonomic <span class="lab-initial">AI</span> <span><span class="lab-initial">S</span>ystems Lab</span></h1>
     </div>
   </section>
   <section class="recruit" aria-labelledby="join">
