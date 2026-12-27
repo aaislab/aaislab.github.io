@@ -27,11 +27,21 @@
     }
     .person .faculty-rank{margin:8px 0 0;color:var(--ink);font-size:18px}
     .person .faculty-affiliation{margin-top:2px;line-height:1.5}
-    .students{display:block;margin:36px 0 38px;padding:0}
-    .students section{padding:21px 0}
-    .students section+section{border-left:0;padding-left:0;border-top:1px solid var(--line)}
-    .students h2,.alumni h2{font-size:29px}
-    .students h2{margin-bottom:14px}
+    .person .profile-button{min-height:44px;padding:9px 18px;line-height:1.4}
+    .students{display:block;margin:36px 0 0;padding:0;border:0}
+    .students section{margin-bottom:32px}
+    .students section+section{border:0;padding:0}
+    .students h2,.alumni h2{
+      box-sizing:border-box;
+      width:100%;
+      margin:0 0 14px;
+      padding:11px 18px;
+      font-size:29px;
+      color:var(--navy,#072e61);
+      background:linear-gradient(105deg,#cbdff8 0%,#edf5ff 100%);
+      border:1px solid #bad3ef;
+      border-radius:6px;
+    }
     .student-list{
       --indent:1.1rem;
       list-style:disc outside;
@@ -57,7 +67,6 @@
       text-wrap:pretty;
     }
     .student-label{font-weight:700}
-    .alumni h2{margin-bottom:14px}
     .alumni-list{list-style:disc outside;padding-inline-start:1.1em}
     .alumni-list li::marker{color:#072e61;font-size:.85em}
     .alumni-list li{
@@ -74,11 +83,11 @@
       .person .faculty-affiliation{font-size:15px}
     }
     @media(max-width:600px){
-      .students{margin:28px 0}
-      .students section{padding:17px 0}
+      .students{margin:28px 0 0}
+      .students section{margin-bottom:26px}
       .student-list{--indent:.85rem}
       .student-details{font-size:15px}
-      .students h2,.alumni h2{font-size:clamp(20px,5vw,24px)}
+      .students h2,.alumni h2{font-size:clamp(20px,5vw,24px);padding:10px 13px}
       .person .faculty-affiliation{font-size:clamp(14px,4.5vw,16px)}
       .alumni-list li{font-size:15px}
     }
@@ -118,8 +127,8 @@
         <div class="eyebrow">Lab Director</div>
         <h2><a href="tak.html">Byungchul Tak</a></h2>
         <p class="faculty-rank">Associate Professor</p>
-        <p class="faculty-affiliation">Department of Artificial Intelligence Systems<br>College of Computing, Yonsei University</p>
-        <a class="more" href="tak.html">View profile <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <p class="faculty-affiliation">Department of Artificial Intelligence Systems<br>School of Computing, College of Computing<br>Yonsei University, Seoul, Republic of Korea</p>
+        <a class="button profile-button" href="tak.html">View profile <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
       </div>
     </div>
     <div class="students">
@@ -137,7 +146,7 @@
           <li>
             <div class="student-heading"><strong>Zhou Yixian <span lang="ko">(주을선)</span></strong>, M.S.-Ph.D. Integrated Program Student, <span class="student-school">CSE@KNU</span></div>
             <div class="student-details">
-              <div><span class="student-label">B.S.:</span> CSE@Changchun University of Technology, 2017</div>
+              <div><span class="student-label">B.S.:</span> MTE@Changchun University of Technology, 2017</div>
               <div><span class="student-label">Research Area:</span> Cloud Security, IoT, MicroVM, Performance</div>
             </div>
           </li>
