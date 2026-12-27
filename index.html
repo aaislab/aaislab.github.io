@@ -312,9 +312,11 @@
       .rv-heading h3{font-size:25px;text-wrap:balance}
       .rv-stages{display:block;margin:8px 0 24px}
       .rv-step{display:flex;flex-direction:column;align-items:stretch;text-align:center}
-      .rv-step+.rv-step{margin-top:12px}
+      .rv-step{position:relative}
+      .rv-step+.rv-step{margin-top:26px}
+      .rv-illustration{position:static}
       .rv-drawing{width:68%;max-width:222px}
-      .rv-flow{display:none}
+      .rv-flow{width:26px;top:calc(100% + 18px)}
       .rv-era{margin:6px 0;font-size:11px}
       .rv-step h4{font-size:24px}
       .vision .rv-copy p{max-width:38ch;font-size:15.5px}
@@ -324,16 +326,40 @@
       .rv-capabilities strong{font-size:16px;gap:10px}
       .vision .rv-capabilities p{font-size:15px;padding-left:31px;margin-top:3px}
     }
-    @media (prefers-reduced-motion:no-preference){
-      .rv-running .rv-flow .signal{animation:rv-sweep 1s ease-in-out both}
-      .rv-running .rv-step:nth-child(2) .signal{animation-delay:1s}
-      .rv-running .rv-drawing-3 .feedback{animation:rv-cycle 1.45s ease-in-out 2s}
+    /* The diagram stays readable without JavaScript or with reduced motion. */
+    .rv-motion-control{display:none}
+    @media screen and (prefers-reduced-motion:no-preference){
+      .rv-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .rv-motion-control:not([hidden]){
+        display:grid;place-items:center;flex:0 0 32px;height:32px;
+        background:none;color:#3b6291;border:1px solid #c9dbee;
+        border-radius:50%;cursor:pointer;padding:0;
+      }
+      .rv-motion-control:is(:hover,:focus-visible){background:#edf5ff;color:#003876}
+      .rv-motion-control .rv-play,.rv-motion-control[aria-pressed="true"] .rv-pause{display:none}
+      .rv-motion-control[aria-pressed="true"] .rv-play{display:block}
+      @media (hover:hover){
+        .rv-figure:not(:hover) .rv-motion-control:not(:focus-visible):not([aria-pressed="true"]){opacity:0}
+      }
+      /* One second per link. The next sweep starts at the handoff. */
+      .rv-flow .signal{animation:rv-sweep 2s ease-in-out infinite paused}
+      .rv-step:nth-child(2) .signal{animation-delay:1s}
+      .rv-orbit{
+        transform-box:view-box;
+        transform-origin:0 0;
+        animation:rv-orbit 9s linear infinite paused;
+      }
+      .rv-drawing-3 .feedback{animation:rv-cycle 2s ease-in-out infinite paused}
+      .rv-running .signal,
+      .rv-running .rv-in-view .rv-orbit,
+      .rv-running .rv-in-view .feedback{animation-play-state:running}
       @keyframes rv-sweep{
         0%{opacity:0;transform:translateX(0)}
-        20%,80%{opacity:1}
-        100%{opacity:0;transform:translateX(72px)}
+        10%,40%{opacity:1}
+        50%,100%{opacity:0;transform:translateX(72px)}
       }
-      @keyframes rv-cycle{0%,100%{opacity:1}48%{opacity:.28}}
+      @keyframes rv-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+      @keyframes rv-cycle{0%,100%{opacity:1}50%{opacity:.7}}
     }
     @media print{
       .rv-figure{break-inside:avoid}
@@ -388,6 +414,12 @@
     <figure class="rv-figure" aria-labelledby="rv-title">
       <figcaption class="rv-heading">
         <h3 id="rv-title">Toward Intelligent &amp; Autonomic AI Systems</h3>
+        <button type="button" class="rv-motion-control" aria-controls="rv-stages" aria-label="Pause diagram animation" aria-pressed="false" title="Pause diagram animation" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <path class="rv-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/>
+            <path class="rv-play" d="M5 2.5 14 8 5 13.5Z"/>
+          </svg>
+        </button>
       </figcaption>
 
       <!-- Reusable vector components. The drawings reference these shapes locally. -->
@@ -499,14 +531,15 @@
           <div class="rv-illustration">
             <svg class="rv-drawing rv-drawing-3" viewBox="0 0 320 204" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">
               <use href="#rv-base" transform="translate(0 0) scale(1)"/>
-              <path d="M160 27 A110 76 0 1 1 159.99 27" fill="none" stroke="#b6d8f8" stroke-width="1.4" stroke-dasharray="4 5"/><g class="feedback" transform="translate(160 103) scale(1 .716) rotate(0) scale(1.32)">
-                <path d="M-38 -71 Q-4 -81 34 -72 M25 -80L34 -72L22 -68" fill="none" stroke="#107cc8" stroke-width="2.5"/>
-              </g><g class="feedback" transform="translate(160 103) scale(1 .716) rotate(90) scale(1.32)">
-                <path d="M-38 -71 Q-4 -81 34 -72 M25 -80L34 -72L22 -68" fill="none" stroke="#107cc8" stroke-width="2.5"/>
-              </g><g class="feedback" transform="translate(160 103) scale(1 .716) rotate(180) scale(1.32)">
-                <path d="M-38 -71 Q-4 -81 34 -72 M25 -80L34 -72L22 -68" fill="none" stroke="#107cc8" stroke-width="2.5"/>
-              </g><g class="feedback" transform="translate(160 103) scale(1 .716) rotate(270) scale(1.32)">
-                <path d="M-38 -71 Q-4 -81 34 -72 M25 -80L34 -72L22 -68" fill="none" stroke="#107cc8" stroke-width="2.5"/>
+              <path d="M160 27 A110 76 0 1 1 159.99 27" fill="none" stroke="#b6d8f8" stroke-width="1.4" stroke-dasharray="4 5"/>
+              <!-- Rotate within the projected plane so the chip, racks and dotted outline stay fixed. -->
+              <g class="feedback" transform="translate(160 105) scale(1 .7)" fill="none" stroke="#107cc8" stroke-width="3.2">
+                <g class="rv-orbit">
+                  <path id="rv-arc" d="M-36 -62.354 A72 72 0 0 1 36 -62.354 M30.7 -71.6 L36 -62.354 L25.7 -62.5"/>
+                  <use href="#rv-arc" transform="rotate(90)"/>
+                  <use href="#rv-arc" transform="rotate(180)"/>
+                  <use href="#rv-arc" transform="rotate(270)"/>
+                </g>
               </g>
               <path d="M160 103L79 52" fill="none" stroke="#83aeda" stroke-width="1.7" stroke-dasharray="3 4"/><use href="#rv-shadow" transform="translate(79 68) scale(0.54)"/><use href="#rv-rack2" transform="translate(79 41) scale(0.44)"/>
               <path d="M160 103L241 52" fill="none" stroke="#83aeda" stroke-width="1.7" stroke-dasharray="3 4"/><use href="#rv-shadow" transform="translate(241 68) scale(0.54)"/><use href="#rv-rack2" transform="translate(241 41) scale(0.44)"/>
@@ -572,14 +605,39 @@
     // The static text, illustrations and capabilities work even without JavaScript.
     (() => {
       const stages = document.getElementById('rv-stages');
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(entries => {
-          if (!entries[0].isIntersecting) return;
-          stages.classList.add('rv-running');
-          observer.disconnect();
-        }, {threshold: .25});
-        observer.observe(stages);
+      const drawing = stages.querySelector('.rv-drawing-3');
+      const control = document.querySelector('.rv-motion-control');
+      let visible = false;
+      let paused = false;
+
+      function syncMotion() {
+        stages.classList.toggle('rv-running', visible && !document.hidden && !paused);
       }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.target === stages) visible = entry.isIntersecting;
+            else drawing.classList.toggle('rv-in-view', entry.isIntersecting);
+          }
+          syncMotion();
+        });
+        observer.observe(stages);
+        observer.observe(drawing);
+      } else {
+        visible = true;
+        drawing.classList.add('rv-in-view');
+        syncMotion();
+      }
+
+      document.addEventListener('visibilitychange', syncMotion);
+      control.hidden = false;
+      control.addEventListener('click', () => {
+        paused = !paused;
+        control.setAttribute('aria-pressed', String(paused));
+        control.title = paused ? 'Resume diagram animation' : 'Pause diagram animation';
+        syncMotion();
+      });
     })();
   </script>
   <section class="wrap research" aria-labelledby="areas">
