@@ -7,6 +7,13 @@
   <title>Byungchul Tak | AAIS · Yonsei University</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    .person h1{font-size:37px;color:var(--navy)}
+    .person .faculty-rank{margin:8px 0 0;color:var(--ink);font-size:18px}
+    .person .faculty-affiliation{margin:2px 0 0;line-height:1.5}
+    @media(min-width:601px) and (max-width:700px){
+      .person{gap:22px}
+      .person .faculty-affiliation{font-size:15px}
+    }
     .cv :is(#education,#employment) .timeline > div{align-items:center}
     .cv :is(#education,#employment) dd{
       display:grid;
@@ -25,6 +32,8 @@
     }
     .wordmark{width:46px}
     @media(max-width:600px){
+      .person h1{font-size:30px}
+      .person .faculty-affiliation{font-size:clamp(14px,4.5vw,16px)}
       .cv :is(#education,#employment) .timeline > div{position:relative;padding:9px 0 9px 52px}
       .cv :is(#education,#employment) dd{display:block;line-height:1.5}
       .affiliation-logo{position:absolute;left:4px;top:12px;width:34px;height:34px}
@@ -60,9 +69,9 @@
       <img class="portrait" src="tak.jpg" width="399" height="503" alt="Byungchul Tak">
       <div>
         <div class="eyebrow">Lab Director</div>
-        <h1>Byungchul Tak, PhD</h1>
-        <p><span lang="ko">탁병철 교수</span><br>Autonomic AI Systems Lab · Yonsei University</p>
-        <span class="email">bctak2004@gmail.com</span>
+        <h1>Byungchul Tak</h1>
+        <p class="faculty-rank">Associate Professor</p>
+        <p class="faculty-affiliation">Department of Artificial Intelligence Systems<br>School of Computing, College of Computing<br>Yonsei University, Seoul, Republic of Korea</p>
       </div>
     </div>
     <div class="cv">
@@ -79,6 +88,7 @@
   <h2>Biography</h2>
   <p>I lead the Autonomic AI Systems Lab at Yonsei University. My research interests are broadly in distributed systems, operating systems, cloud computing, services computing, storage, and large-scale system data analysis.</p>
   <p>I was previously a faculty member at Kyungpook National University (KNU), Republic of Korea. Prior to joining KNU, I was a computer scientist at IBM TJ Watson Research Center. While at IBM, I contributed to building enterprise-level cloud solutions for IBM business. One of my projects involved building automated container scanning for policy-defined compliance rules. This has been incorporated into the IBM Bluemix container cloud offerings. In another project, I built solutions for improving the efficiency of IBM TSS (Technical Support Service) operations.</p>
+  <p>Email: <span class="email">bctak2004@gmail.com</span></p>
 </div>
 <div class="profile-section" id="education">
   <h2>Education</h2>
