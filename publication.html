@@ -14,24 +14,31 @@
       .topbar .logo img{width:45px;height:45px}
     }
     /* These decorative markers align with the first line of a wrapped heading. */
-    .inner>h1,.year h2{position:relative;text-wrap:balance}
-    .inner>h1{padding-inline-start:.83em}
-    .year h2{padding-inline-start:.79em}
-    .inner>h1::before,.year h2::before{
+    .inner>h1{text-wrap:balance;padding-inline-start:.83em}
+    .inner>h1::before{
+      content:"";
+      display:inline-block;
+      vertical-align:baseline;
+      margin-inline:-.83em .23em;
+      width:.60em;
+      height:.60em;
+      border-radius:50% 8% 50% 50%;
+      background:linear-gradient(45deg,#275899 0%,#348ac9 49%,#50c0ef 100%);
+      box-shadow:0 .065em .10em -.02em rgba(14,47,87,.28);
+    }
+    .year h2{position:relative;text-wrap:balance;padding-inline-start:.79em}
+    .year h2::before{
       content:"";
       position:absolute;
       top:.57em;
       top:.5lh;
+      left:.02em;
+      width:.37em;
+      height:.37em;
+      border-radius:50%;
       background:#003876;
       transform:translateY(-50%);
     }
-    .inner>h1::before{
-      left:.08em;
-      width:.34em;
-      height:.34em;
-      transform:translateY(-50%) rotate(45deg);
-    }
-    .year h2::before{left:.02em;width:.37em;height:.37em;border-radius:50%}
     .publication .year h2, .publication .year .venue { font-family: var(--sans, Calibri, "Segoe UI", Carlito, Arial, sans-serif); }
     /* Venue emphasis follows the original publication list, including track-specific distinctions. */
     .year .venue, .year .pub-type { color: #000; font-weight: 700; }

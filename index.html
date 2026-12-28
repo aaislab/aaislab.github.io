@@ -163,24 +163,31 @@
     }
     /* These decorative markers align with the first line of a wrapped heading. */
     #join{text-wrap:balance}
-    :is(#vision,#areas),#rv-title{position:relative;text-wrap:balance}
-    :is(#vision,#areas){padding-inline-start:.83em}
-    #rv-title{padding-inline-start:.79em}
-    :is(#vision,#areas)::before,#rv-title::before{
+    :is(#vision,#areas){text-wrap:balance;padding-inline-start:.83em}
+    :is(#vision,#areas)::before{
+      content:"";
+      display:inline-block;
+      vertical-align:baseline;
+      margin-inline:-.83em .23em;
+      width:.60em;
+      height:.60em;
+      border-radius:50% 8% 50% 50%;
+      background:linear-gradient(45deg,#275899 0%,#348ac9 49%,#50c0ef 100%);
+      box-shadow:0 .065em .10em -.02em rgba(14,47,87,.28);
+    }
+    #rv-title{position:relative;text-wrap:balance;padding-inline-start:.79em}
+    #rv-title::before{
       content:"";
       position:absolute;
       top:.57em;
       top:.5lh;
+      left:.02em;
+      width:.37em;
+      height:.37em;
+      border-radius:50%;
       background:#003876;
       transform:translateY(-50%);
     }
-    :is(#vision,#areas)::before{
-      left:.08em;
-      width:.34em;
-      height:.34em;
-      transform:translateY(-50%) rotate(45deg);
-    }
-    #rv-title::before{left:.02em;width:.37em;height:.37em;border-radius:50%}
     .page-index .logo{gap:13px}
     .page-index .logo img{display:block;flex:none}
     .research .venues{line-height:1.55;text-wrap:balance}

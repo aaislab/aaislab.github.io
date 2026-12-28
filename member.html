@@ -13,17 +13,17 @@
       .topbar .logo{gap:11px}
       .topbar .logo img{width:45px;height:45px}
     }
-    .inner>h1{position:relative;text-wrap:balance;padding-inline-start:.83em}
+    .inner>h1{text-wrap:balance;padding-inline-start:.83em}
     .inner>h1::before{
       content:"";
-      position:absolute;
-      top:.57em;
-      top:.5lh;
-      left:.08em;
-      width:.34em;
-      height:.34em;
-      background:#003876;
-      transform:translateY(-50%) rotate(45deg);
+      display:inline-block;
+      vertical-align:baseline;
+      margin-inline:-.83em .23em;
+      width:.60em;
+      height:.60em;
+      border-radius:50% 8% 50% 50%;
+      background:linear-gradient(45deg,#275899 0%,#348ac9 49%,#50c0ef 100%);
+      box-shadow:0 .065em .10em -.02em rgba(14,47,87,.28);
     }
     .person .faculty-rank{margin:8px 0 0;color:var(--ink);font-size:18px}
     .person .faculty-affiliation{margin-top:2px;line-height:1.5}
@@ -31,15 +31,18 @@
     .students section{margin-bottom:32px}
     .students section+section{border:0;padding:0}
     .students h2,.alumni h2{
-      box-sizing:border-box;
-      width:100%;
       margin:0 0 14px;
-      padding:11px 18px;
       font-size:29px;
       color:var(--navy,#072e61);
-      background:linear-gradient(105deg,#cbdff8 0%,#edf5ff 100%);
-      border:1px solid #bad3ef;
-      border-radius:6px;
+    }
+    .students h2::before,.alumni h2::before{
+      content:"";
+      display:inline-block;
+      width:.68em;
+      height:.76em;
+      vertical-align:-.055em;
+      margin-inline-end:.26em;
+      background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 182 204'%3E%3Cdefs%3E%3ClinearGradient id='blue' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='204'%3E%3Cstop stop-color='%23107cb5'/%3E%3Cstop offset='.32' stop-color='%231671b8'/%3E%3Cstop offset='.495' stop-color='%233988c4'/%3E%3Cstop offset='.505' stop-color='%23075ba3'/%3E%3Cstop offset='.76' stop-color='%23124987'/%3E%3Cstop offset='1' stop-color='%23152751'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23blue%29' d='M0 30 101 102 0 174Z M38 0 182 102 38 204V173L137 102 38 31Z'/%3E%3C/svg%3E");
     }
     .student-list{
       --indent:1.1rem;
@@ -87,7 +90,7 @@
       .students section{margin-bottom:26px}
       .student-list{--indent:.85rem}
       .student-details{font-size:15px}
-      .students h2,.alumni h2{font-size:clamp(20px,5vw,24px);padding:10px 13px}
+      .students h2,.alumni h2{font-size:clamp(20px,5vw,24px)}
       .person .faculty-affiliation{font-size:clamp(14px,4.5vw,16px)}
       .alumni-list li{font-size:15px}
     }
